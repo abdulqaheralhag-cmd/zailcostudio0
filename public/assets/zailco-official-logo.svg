@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <path id="zailcoLeftArc" d="M 152,354 A 164,164 0 0 1 152,46" />
+    <path id="zailcoRightTopArc" d="M 176,34 A 170,170 0 0 1 365,204" />
+    <radialGradient id="zailcoSunRayGrad" cx="50%" cy="55%" r="52%">
+      <stop offset="0%" stop-color="#FFE44D" />
+      <stop offset="65%" stop-color="#F7C21B" />
+      <stop offset="100%" stop-color="#F2B200" />
+    </radialGradient>
+    <radialGradient id="zailcoEggGrad" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="72%" stop-color="#F6F7F5" />
+      <stop offset="100%" stop-color="#D9DFDB" />
+    </radialGradient>
+    <clipPath id="zailcoInnerClip">
+      <circle cx="206" cy="204" r="134" />
+    </clipPath>
+  </defs>
+
+  <!-- Crisp Circular Backing -->
+  <circle cx="206" cy="204" r="168" fill="#FFFFFF" />
+
+  <!-- Left Mechanical Gear Arc -->
+  <path
+    d="M 152,366
+       L 141,372 A 184,184 0 0 1 104,356 L 109,344
+       A 166,166 0 0 1 82,324 L 71,331
+       A 184,184 0 0 1 46,300 L 56,291
+       A 166,166 0 0 1 40,260 L 27,262
+       A 184,184 0 0 1 20,224 L 33,221
+       A 166,166 0 0 1 33,187 L 20,184
+       A 184,184 0 0 1 27,146 L 40,148
+       A 166,166 0 0 1 56,117 L 46,108
+       A 184,184 0 0 1 71,77 L 82,84
+       A 166,166 0 0 1 109,64 L 104,52
+       A 184,184 0 0 1 141,36 L 152,42
+       L 152,70 A 136,136 0 0 0 152,338 Z"
+    fill="#FFFFFF"
+    stroke="#111111"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <!-- Curved English Company Name along Gear Arc -->
+  <text fill="#111111" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" letter-spacing="0.4">
+    <textPath href="#zailcoLeftArc" startOffset="50%" text-anchor="middle">
+      AlZailai for Diversified Agricultural Industries Ltd.Co.
+    </textPath>
+  </text>
+
+  <!-- Curved Arabic Company Name along Top-Right Arc -->
+  <text fill="#111111" font-family="'Amiri', 'Cairo', sans-serif" font-size="18.5" font-weight="700">
+    <textPath href="#zailcoRightTopArc" startOffset="52%" text-anchor="middle">
+      شركة الزيلعي للصناعات الزراعية المتنوعة المحدودة
+    </textPath>
+  </text>
+
+  <!-- Inner Circle Base & Sun Rays -->
+  <g clip-path="url(#zailcoInnerClip)">
+    <circle cx="206" cy="204" r="134" fill="#FFFFFF" />
+    <!-- Radiant Sunbeams -->
+    <g fill="url(#zailcoSunRayGrad)">
+      <path d="M 206,204 L 62,144 L 74,114 Z" />
+      <path d="M 206,204 L 84,96 L 106,74 Z" />
+      <path d="M 206,204 L 122,64 L 150,52 Z" />
+      <path d="M 206,204 L 170,48 L 198,46 Z" />
+      <path d="M 206,204 L 220,48 L 248,54 Z" />
+      <path d="M 206,204 L 266,64 L 292,80 Z" />
+      <path d="M 206,204 L 306,96 L 326,120 Z" />
+      <path d="M 206,204 L 334,138 L 344,166 Z" />
+      <path d="M 206,204 L 346,184 L 346,214 Z" />
+      <path d="M 206,204 L 342,232 L 330,260 Z" />
+      <path d="M 206,204 L 62,190 L 66,162 Z" />
+      <path d="M 206,204 L 72,240 L 64,212 Z" />
+      <path d="M 206,204 L 92,286 L 78,260 Z" />
+    </g>
+
+    <!-- Stylized Rooster / Chicken Silhouette -->
+    <path
+      d="M 102,324
+         C 92,235 125,134 198,96
+         C 226,82 256,92 268,112
+         L 296,122
+         L 270,136
+         C 242,152 240,185 260,224
+         C 272,248 282,276 284,316
+         L 102,324 Z"
+      fill="#FFFFFF"
+    />
+    <path
+      d="M 103,320 C 95,232 128,132 200,96 C 228,83 254,94 266,113 L 296,123 L 268,136"
+      fill="none"
+      stroke="#111111"
+      stroke-width="6.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 252,150 C 234,166 238,200 264,236 C 277,255 284,282 286,312"
+      fill="none"
+      stroke="#111111"
+      stroke-width="6.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Red Rooster Comb -->
+    <path
+      d="M 196,97 C 188,76 202,64 216,74 C 218,54 240,52 246,70 C 262,64 274,78 262,96 C 244,88 214,88 196,97 Z"
+      fill="#E1251B"
+    />
+    <!-- Red Wattle -->
+    <path
+      d="M 254,136 C 266,138 272,152 263,164 C 254,173 243,166 244,152 C 244,144 249,138 254,136 Z"
+      fill="#E1251B"
+    />
+    <!-- Eye -->
+    <ellipse cx="242" cy="112" rx="6" ry="5" fill="#111111" />
+    <circle cx="244" cy="110.5" r="2" fill="#FFFFFF" />
+
+    <!-- Green Tiered Tower / Lighthouse -->
+    <rect x="195" y="138" width="8" height="36" fill="#0B7A34" />
+    <rect x="191" y="174" width="16" height="28" fill="#0B7A34" />
+    <rect x="187" y="202" width="24" height="22" fill="#0B7A34" />
+    <rect x="182" y="224" width="34" height="12" fill="#0B7A34" />
+    <!-- Red Flame above Tower -->
+    <path
+      d="M 199,112 C 206,120 211,126 206,135 C 202,138 196,138 192,135 C 187,126 192,120 199,112 Z"
+      fill="#E1251B"
+    />
+    <path d="M 199,120 C 202,125 203,130 199,134 C 195,130 196,125 199,120 Z" fill="#FFFFFF" />
+
+    <!-- White 3D Egg with ZAILCO -->
+    <ellipse cx="199" cy="276" rx="52" ry="43" fill="url(#zailcoEggGrad)" stroke="#E4E9E5" stroke-width="1.5" />
+    <text
+      x="199"
+      y="286"
+      text-anchor="middle"
+      fill="#111111"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="29"
+      font-weight="900"
+      letter-spacing="0.5"
+    >
+      ZAILCO
+    </text>
+  </g>
+
+  <!-- Crisp Inner Circle Frame -->
+  <circle cx="206" cy="204" r="134" fill="none" stroke="#111111" stroke-width="4" />
+
+  <!-- Green Wheat / Leaf Wreath (Bottom & Right) -->
+  <g fill="#0B7A34">
+    <!-- Wreath Stem -->
+    <path d="M 155,346 C 245,374 345,322 362,216 C 365,196 364,174 358,154" fill="none" stroke="#0B7A34" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Outer & Inner Leaves along the Arc -->
+    <ellipse cx="174" cy="356" rx="13" ry="5.5" transform="rotate(14 174 356)" />
+    <ellipse cx="204" cy="362" rx="14" ry="5.5" transform="rotate(5 204 362)" />
+    <ellipse cx="235" cy="360" rx="14" ry="5.5" transform="rotate(-6 235 360)" />
+    <ellipse cx="266" cy="352" rx="14" ry="5.5" transform="rotate(-18 266 352)" />
+    <ellipse cx="295" cy="336" rx="14" ry="5.5" transform="rotate(-30 295 336)" />
+    <ellipse cx="320" cy="314" rx="14" ry="5.5" transform="rotate(-44 320 314)" />
+    <ellipse cx="340" cy="288" rx="14" ry="5.5" transform="rotate(-56 340 288)" />
+    <ellipse cx="354" cy="258" rx="14" ry="5.5" transform="rotate(-68 354 258)" />
+    <ellipse cx="362" cy="226" rx="14" ry="5.5" transform="rotate(-80 362 226)" />
+    <ellipse cx="364" cy="194" rx="14" ry="5.5" transform="rotate(-92 364 194)" />
+    <ellipse cx="360" cy="162" rx="13" ry="5" transform="rotate(-104 360 162)" />
+
+    <ellipse cx="186" cy="342" rx="11" ry="4.5" transform="rotate(-16 186 342)" />
+    <ellipse cx="216" cy="346" rx="12" ry="4.8" transform="rotate(-24 216 346)" />
+    <ellipse cx="246" cy="342" rx="12" ry="4.8" transform="rotate(-34 246 342)" />
+    <ellipse cx="274" cy="332" rx="12" ry="4.8" transform="rotate(-46 274 332)" />
+    <ellipse cx="300" cy="316" rx="12" ry="4.8" transform="rotate(-58 300 316)" />
+    <ellipse cx="320" cy="294" rx="12" ry="4.8" transform="rotate(-70 320 294)" />
+    <ellipse cx="336" cy="268" rx="12" ry="4.8" transform="rotate(-82 336 268)" />
+    <ellipse cx="346" cy="238" rx="12" ry="4.8" transform="rotate(-94 346 238)" />
+    <ellipse cx="349" cy="208" rx="12" ry="4.8" transform="rotate(-106 349 208)" />
+    <ellipse cx="346" cy="178" rx="11" ry="4.5" transform="rotate(-118 346 178)" />
+  </g>
+</svg>

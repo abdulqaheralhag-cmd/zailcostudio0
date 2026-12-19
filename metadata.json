@@ -1,0 +1,6 @@
+{
+  "name": "استوديو الزيلعي للتصميم التسويقي",
+  "description": "استوديو تصميم عربي متكامل لإنشاء وتخصيص وتصدير بوسترات المنتجات وبطاقات الجمعة وتهاني الأعياد والمناسبات الوطنية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
