@@ -19,7 +19,12 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { buildSocialCaption, DEFAULT_BRAND_KIT } from '../data/offlineLibrary';
+import {
+  buildSocialCaption,
+  DEFAULT_BRAND_KIT,
+  DEFAULT_REMOTE_LIBRARY_URL,
+  FALLBACK_REMOTE_LIBRARY_URL,
+} from '../data/offlineLibrary';
 import {
   DEFAULT_PRODUCT_CATALOG,
   inferPresetAndGroupFromName,
@@ -575,7 +580,7 @@ export const BrandSettingsModal: React.FC<{
                 <input
                   type="url"
                   dir="ltr"
-                  placeholder="https://cdn.jsdelivr.net/gh/USER/REPO@main/zailco-library.json"
+                  placeholder={DEFAULT_REMOTE_LIBRARY_URL}
                   value={draft.remoteSyncUrl}
                   onChange={(e) => {
                     setDraft({ ...draft, remoteSyncUrl: e.target.value });
@@ -597,12 +602,45 @@ export const BrandSettingsModal: React.FC<{
               </div>
               {!draft.remoteSyncUrl.trim() && (
                 <p className="text-[11px] font-semibold text-[#5F6D64]">
-                  أدخل رابط JSON حقيقي أولاً — الصيغة الموصى بها:{' '}
-                  <span dir="ltr" className="font-mono text-[#1B7F3A]">
-                    https://cdn.jsdelivr.net/gh/USER/REPO@main/zailco-library.json
+                  أدخل رابط JSON حقيقي أولاً — الرابط الافتراضي المعتمد:{' '}
+                  <span dir="ltr" className="font-mono text-[#1B7F3A] break-all">
+                    {DEFAULT_REMOTE_LIBRARY_URL}
                   </span>
                 </p>
               )}
+
+              <div className="flex flex-wrap items-center gap-2 text-[10px]">
+                <button
+                  type="button"
+                  disabled={draft.remoteSyncUrl.trim() === DEFAULT_REMOTE_LIBRARY_URL}
+                  onClick={() => {
+                    setDraft({ ...draft, remoteSyncUrl: DEFAULT_REMOTE_LIBRARY_URL });
+                    setPendingPreview(null);
+                    setRemoteFeedback({
+                      kind: 'info',
+                      text: 'تم تعيين رابط jsDelivr الافتراضي الأساسي. اضغط «اختبار وجلب ومعاينة» للفحص.',
+                    });
+                  }}
+                  className="px-2.5 py-1 rounded-md font-bold border border-[#B8DEC3] bg-[#E9F6EE] text-[#14532D] hover:bg-[#DCF1E3] disabled:opacity-50 disabled:cursor-default cursor-pointer"
+                >
+                  الرابط الأساسي (jsDelivr)
+                </button>
+                <button
+                  type="button"
+                  disabled={draft.remoteSyncUrl.trim() === FALLBACK_REMOTE_LIBRARY_URL}
+                  onClick={() => {
+                    setDraft({ ...draft, remoteSyncUrl: FALLBACK_REMOTE_LIBRARY_URL });
+                    setPendingPreview(null);
+                    setRemoteFeedback({
+                      kind: 'info',
+                      text: 'تم التبديل إلى رابط GitHub Raw الاحتياطي. اضغط «اختبار وجلب ومعاينة» للفحص.',
+                    });
+                  }}
+                  className="px-2.5 py-1 rounded-md font-bold border border-[#DCE3DE] bg-white text-[#4B5850] hover:bg-[#F5F7F5] disabled:opacity-50 disabled:cursor-default cursor-pointer"
+                >
+                  البديل الاحتياطي (GitHub Raw)
+                </button>
+              </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <div className="flex items-center gap-1 p-0.5 bg-white border border-[#DCE3DE] rounded-lg">

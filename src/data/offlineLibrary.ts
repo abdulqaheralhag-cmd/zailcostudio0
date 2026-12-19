@@ -9,6 +9,12 @@ import {
 } from '../types/studio';
 import { applyWordRules, loadWordFilterRulesSync } from '../utils/wordFilter';
 
+export const DEFAULT_REMOTE_LIBRARY_URL =
+  'https://cdn.jsdelivr.net/gh/abdulqaheralhag-cmd/zailcostudio0@main/public/zailco-library.json';
+
+export const FALLBACK_REMOTE_LIBRARY_URL =
+  'https://raw.githubusercontent.com/abdulqaheralhag-cmd/zailcostudio0/main/public/zailco-library.json';
+
 export const DEFAULT_BRAND_KIT: BrandKit = {
   companyName: 'شركة الزيلعي للصناعات الزراعية المتنوعة',
   primaryColor: '#1B7F3A',
@@ -20,7 +26,7 @@ export const DEFAULT_BRAND_KIT: BrandKit = {
   instagram: 'zailco00',
   whatsapp: '780555905',
   customLogoUrl: null,
-  remoteSyncUrl: '',
+  remoteSyncUrl: DEFAULT_REMOTE_LIBRARY_URL,
   targetNumbers: [],
   webhookUrl: '',
 };

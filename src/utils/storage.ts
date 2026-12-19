@@ -173,6 +173,10 @@ export function loadBrandKit(): BrandKit {
     const merged: BrandKit = {
       ...DEFAULT_BRAND_KIT,
       ...parsed,
+      remoteSyncUrl:
+        typeof parsed.remoteSyncUrl === 'string' && parsed.remoteSyncUrl.trim()
+          ? parsed.remoteSyncUrl.trim()
+          : DEFAULT_BRAND_KIT.remoteSyncUrl,
       targetNumbers: Array.isArray(parsed.targetNumbers)
         ? parsed.targetNumbers.filter(
             (n) => n.id !== 'target-primary-zailco' && n.phone !== '967780555905'
