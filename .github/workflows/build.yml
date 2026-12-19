@@ -65,21 +65,40 @@ jobs:
           sed -E -i "s/(versionName[[:space:]]*=*[[:space:]]*\")[^\"]+\"/\1${NEW_NAME}\"/" android/app/build.gradle
           grep -E "versionCode|versionName" android/app/build.gradle
 
-      - name: Decode & Verify Release Keystore from GitHub Secrets
+      - name: Check signing secrets availability
+        id: signing_check
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "خطأ: المتغير السري KEYSTORE_BASE64 غير مضاف في GitHub Secrets."
-            exit 1
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "تم العثور على أسرار التوقيع الأربعة — سيتم بناء نسخة Release موقّعة رسمياً."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "ملاحظة: أسرار التوقيع غير مكتملة بعد — سيتم بناء نسخة Debug مؤقتاً بدون إيقاف البناء."
+            {
+              echo "## تنبيه: تم بناء نسخة تجريبية (Debug) بدلاً من Release"
+              echo ""
+              echo "المتغير السري \`KEYSTORE_BASE64\` (أو بقية أسرار التوقيع الأربعة) غير مضاف في **Settings → Secrets and variables → Actions** بعد."
+              echo ""
+              echo "لتفعيل بناء نسخة **Release الموقّعة (\`app-release.apk\`)** تلقائياً:"
+              echo "1. شغّل \`Generate Android Release Keystore (One-Time Manual)\` من تبويب **Actions** (على مستودع خاص)."
+              echo "2. أضف الأسرار الأربعة: \`KEYSTORE_BASE64\`, \`KEYSTORE_PASSWORD\`, \`KEY_ALIAS\`, \`KEY_PASSWORD\`."
+              echo "3. أعد تشغيل هذا السير العمل وسيتم التوقيع تلقائياً."
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
-          if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "خطأ: يرجى التأكد من إضافة KEYSTORE_PASSWORD و KEY_ALIAS و KEY_PASSWORD في GitHub Secrets."
-            exit 1
-          fi
+
+      - name: Decode & Verify Release Keystore from GitHub Secrets
+        if: steps.signing_check.outputs.ready == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
           mkdir -p android/app
           printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/my-release-key.jks
           if [ ! -s "android/app/my-release-key.jks" ]; then
@@ -93,6 +112,7 @@ jobs:
           echo "تم فك تشفير والتحقق من مفتاح التوقيع بنجاح."
 
       - name: Build Signed Release APK
+        if: steps.signing_check.outputs.ready == 'true'
         working-directory: android
         env:
           KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE != '' && secrets.KEYSTORE_FILE || format('{0}/android/app/my-release-key.jks', github.workspace) }}
@@ -103,21 +123,36 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease
 
+      - name: Build Debug APK (Fallback while secrets are not yet configured)
+        if: steps.signing_check.outputs.ready != 'true'
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
       - name: Clean up decoded keystore
         if: always()
         run: rm -f android/app/my-release-key.jks
 
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && steps.signing_check.outputs.ready == 'true'
         with:
           name: zailco-release-apk-${{ github.run_number }}
           path: android/app/build/outputs/apk/release/app-release.apk
           retention-days: 30
 
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        if: success() && steps.signing_check.outputs.ready != 'true'
+        with:
+          name: zailco-debug-apk-${{ github.run_number }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
       - name: Publish Signed Release APK to GitHub Releases
         uses: softprops/action-gh-release@v2
-        if: success()
+        if: success() && steps.signing_check.outputs.ready == 'true'
         with:
           tag_name: "v2.1.${{ github.run_number }}"
           name: "تطبيق الزيلعي أندرويد Release (APK) - إصدار v2.1.${{ github.run_number }}"
@@ -131,3 +166,4 @@ jobs:
           files: android/app/build/outputs/apk/release/app-release.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
