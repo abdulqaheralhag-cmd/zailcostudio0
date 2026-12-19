@@ -9,3 +9,8 @@ coverage/
 .aistudio/
 .tempmediaStorage/
 
+# Android release signing keys (NEVER commit)
+*.jks
+*.keystore
+keystore.properties
+.keystore-out/

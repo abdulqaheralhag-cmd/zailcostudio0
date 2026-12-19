@@ -65,30 +65,41 @@ jobs:
           sed -E -i "s/(versionName[[:space:]]*=*[[:space:]]*\")[^\"]+\"/\1${NEW_NAME}\"/" android/app/build.gradle
           grep -E "versionCode|versionName" android/app/build.gradle
 
-      - name: Decode Release Keystore from GitHub Secrets
+      - name: Decode & Verify Release Keystore from GitHub Secrets
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "خطأ: المتغير السري KEYSTORE_BASE64 غير مضاف في GitHub Secrets."
             exit 1
           fi
-          mkdir -p android/app
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/my-release-key.jks
-          ls -lh android/app/my-release-key.jks
-
-      - name: Build Signed Release APK
-        working-directory: android
-        env:
-          KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE != '' && secrets.KEYSTORE_FILE || 'app/my-release-key.jks' }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
           if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
             echo "خطأ: يرجى التأكد من إضافة KEYSTORE_PASSWORD و KEY_ALIAS و KEY_PASSWORD في GitHub Secrets."
             exit 1
           fi
+          mkdir -p android/app
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/my-release-key.jks
+          if [ ! -s "android/app/my-release-key.jks" ]; then
+            echo "خطأ: فشل فك تشفير KEYSTORE_BASE64 أو أن الملف الناتج فارغ."
+            exit 1
+          fi
+          if ! keytool -list -keystore android/app/my-release-key.jks -alias "$KEY_ALIAS" -storepass:env KEYSTORE_PASSWORD >/dev/null 2>&1; then
+            echo "خطأ: تعذر فتح ملف Keystore (تحقق من صحة Base64 أو KEYSTORE_PASSWORD أو KEY_ALIAS)."
+            exit 1
+          fi
+          echo "تم فك تشفير والتحقق من مفتاح التوقيع بنجاح."
+
+      - name: Build Signed Release APK
+        working-directory: android
+        env:
+          KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE != '' && secrets.KEYSTORE_FILE || format('{0}/android/app/my-release-key.jks', github.workspace) }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
           chmod +x gradlew
           ./gradlew assembleRelease
 
